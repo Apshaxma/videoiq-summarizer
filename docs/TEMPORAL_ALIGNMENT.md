@@ -16,3 +16,13 @@ Gold scoring uses 0.5 temporal IoU for spoken intervals, [0,1] or [6,7] s for vi
 points, and 0.5 s tolerance for hard cuts. Browser testing checks the native player
 time after clicking a real 6 s OCR citation. It does not establish a seek error bound
 for every format, edit list or container start offset.
+
+The audit measured all three speech samples with ffprobe and extracted PCM.
+Container audio and video streams start at zero. Audio uses a 1/22050 time
+base and video uses 1/1000000. Twenty-millisecond RMS windows detected the
+same 1.20 s onset in each extracted 16 kHz, 12 s WAV. WAV offset preservation,
+existing VFR and offset regressions, and the common ASR start of zero support
+an ASR segmentation explanation for this fixture. The imported beginning is
+a designed onset and its end is an annotation bound, not a forced alignment.
+No fixed timestamp correction was applied. Browser verification independently
+sought to 6 s within its 200 ms assertion budget.

@@ -56,6 +56,13 @@ def initialize():
         conn.execute("UPDATE videos SET status='cancelled' WHERE status='cancelling'")
         known = {row[0] for row in conn.execute("SELECT id FROM videos")}
         for child in ROOT.iterdir():
+            if child.is_dir() and child.name.startswith("trash-"):
+                video_id = child.name.removeprefix("trash-")
+                if video_id in known and not (ROOT / video_id).exists():
+                    child.rename(ROOT / video_id)
+                else:
+                    shutil.rmtree(child, ignore_errors=True)
+                continue
             if child.is_dir() and (
                 child.name.startswith("upload-") or (len(child.name) == 64 and child.name not in known)
             ):

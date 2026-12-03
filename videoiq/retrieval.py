@@ -104,7 +104,7 @@ class Retrieval:
                 return Answer(
                     mode="experimental CLIP",
                     status="candidates",
-                    message="Inspect these candidate frames for the requested visual detail.",
+                    message="Visual answer unavailable. Inspect these exploratory frame matches.",
                     citations=[cite(item) for item in candidate_frames],
                 )
         if not found:
@@ -119,7 +119,7 @@ class Retrieval:
             return Answer(
                 mode="OCR-linked frames",
                 status="candidates",
-                message="These excerpts and linked frames are candidates for visual inspection.",
+                message="Visual answer unavailable. Inspect these OCR-linked excerpts and frames.",
                 citations=[cite(item) for item in found[:3]]
                 + [cite(item) for item in self.frames if item.frame in ids][:3],
             )
@@ -132,7 +132,7 @@ class Retrieval:
                     message="The referenced event has multiple possible matches.",
                     citations=[cite(item) for item in found[:3]],
                 )
-            pool = [item for index in self.indexes.values() for item in index.items if item.id != anchor.id]
+            pool = [item for source in mode for item in self.indexes[source].items if item.id != anchor.id]
             if temporal[0] == "before":
                 nearby = sorted(
                     (item for item in pool if item.end <= anchor.start and anchor.start - item.end <= 20),

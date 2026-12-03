@@ -69,3 +69,13 @@ def test_invalid_evidence_timestamps():
     values["duration"] = 3.0
     with pytest.raises(ValidationError):
         Report.model_validate(values)
+
+
+def test_visible_temporal_answer_excludes_intervening_speech():
+    items = [
+        evidence("v", "ocr", 1, 1, "OCR", "DOOR OPEN", frame="a.jpg"),
+        evidence("v", "speech", 2, 3, "imported", "The system is idle."),
+        evidence("v", "ocr", 5, 5, "OCR", "LOCK ENGAGED", frame="b.jpg"),
+    ]
+    answer = Retrieval(items).ask("What was visible after DOOR OPEN?")
+    assert [item.excerpt for item in answer.citations] == ["DOOR OPEN", "LOCK ENGAGED"]

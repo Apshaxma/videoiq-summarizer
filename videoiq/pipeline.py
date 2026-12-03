@@ -12,7 +12,7 @@ import av
 import numpy as np
 from PIL import Image, ImageOps
 
-from .media import MAX_FRAMES, extract_audio, run
+from .media import MAX_FRAMES, allowed_dimensions, extract_audio, input_options, run
 from .retrieval import chapters, summary
 from .schema import Evidence, Metadata, Report
 from .visual import CLIP_DIRECTORY, CLIP_PROVIDER, build
@@ -127,12 +127,14 @@ def frames(path: Path, root: Path, meta: Metadata, video_id: str):
     previous = previous_hash = None
     last_sample = last_saved = float("-inf")
     period = max(4.0, meta.duration / max(1, MAX_FRAMES // 2))
-    with av.open(str(path), format=meta.container, options={"protocol_whitelist": "file"}) as video:
+    with av.open(str(path), format=meta.container, options=input_options(meta.container)) as video:
         stream = next(
             s for s in video.streams.video if not s.disposition & av.stream.Disposition.attached_pic
         )
         stream.codec_context.thread_count = 2
         for frame in video.decode(stream):
+            if not allowed_dimensions(frame.width, frame.height):
+                raise ValueError("Decoded frame exceeds the resolution limit")
             if frame.pts is None or frame.time_base is None:
                 continue
             stamp = round(float(frame.pts * frame.time_base) - meta.origin, 6)

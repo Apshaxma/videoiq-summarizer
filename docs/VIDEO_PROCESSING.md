@@ -18,3 +18,9 @@ upscaling, and the stored TSV includes boxes and confidences in the OCR coordina
 Whisper uses mono signed 16-bit PCM at 16 kHz. FFmpeg pads initial offsets on the
 shared timeline. Automatic speech detection does not prefilter the waveform by energy.
 SRT/VTT imports use their supplied timings and take precedence over model inference.
+
+The independent panel challenge exposed RGB histogram sensitivity. All 24
+similar-background cuts were missed even though periodic/difference-hash
+sampling preserved all 28 card intervals. Decode now rechecks actual frame
+dimensions before copying pixels to RGB. This limits downstream allocation
+and leaves native decoder allocation subject to process isolation.

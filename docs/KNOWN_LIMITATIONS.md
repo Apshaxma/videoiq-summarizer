@@ -15,3 +15,8 @@
 - Jobs have lifecycle states and a deadline. Progress is status-level rather than
   frame- or model-percent completion. A crash can leave durable scratch data until
   retry or cleanup. Parent termination via SIGKILL is outside cooperative shutdown.
+
+The independent challenge exposed missed low-change scene cuts, lexical false
+positives for unanswerable prompts, narrow visual query routing and weak
+coverage of mixed-modality questions. The five-way ablation is synthetic and
+does not validate natural video, semantic visual understanding or answer accuracy.

@@ -96,3 +96,104 @@ The measured benchmark and stress run used Pillow 12.3.0. The release lock
 was subsequently updated to Pillow 13.0.0 following dependency review.
 Rerun the scripts against the locked environment to measure timings on that
 specific build.
+
+## Independent reproduction and fresh challenge
+
+The submitted commit reproduced 6/40, 26/40 and 40/40 fully recovered tasks,
+12/53, 39/53 and 53/53 targets, and MRR@5 0.300, 0.825 and 0.7625.
+The stored original regression suite is unchanged. It excluded Orbital from
+scoring. Shared two-slide design, repeated question templates, first-slide
+wording, near-identical stationary layouts and exact imported subtitle labels
+limit independence. Evidence IDs are hashes and were not exposed to question
+construction. The original scorer can reuse one record across overlapping
+targets because it uses independent any-matches. The original targets in the
+54 questions are disjoint by modality or time, so repeated assignment did not
+inflate those reported counts. Expansion truncates to five, but can be starved
+when the initial list fills the budget. MRR drops because added frames can
+precede the first relevant evidence even when the relevant result remains in K.
+
+The 33/40 answer-stage number measures required citations after intent routing.
+Temporal answers first find an anchor and then retrieve neighbors separately,
+recovering the seven original temporal tasks omitted by plain B retrieval.
+All 66 citations resolve, 53 match an annotated target, and 14/14 unanswerable
+items abstain in that particular toy fixture. The 20 summary references measure
+coverage of expected excerpts and cannot support a general factuality claim.
+
+The fresh audit uses four 35-second original synthetic panel recordings with
+seven indexed frames each, 24 questions, 20 answerable tasks and 27 distinct
+targets. It contains repeated phrases and cards, values that disagree between
+caption and OCR, shape distractors, a silent panel, compression, and text that
+resembles a prompt injection. It has no natural footage or human gold. The
+frozen scoring protocol and generator are in evaluation/challenge-protocol.md
+and evaluation/challenge_media.py. Top K stays five and each result is matched
+at most once per task.
+
+| Configuration | Complete /20 | Targets /27 | MRR@5 | Evidence precision | Median ms | Irrelevant frames |
+|---|---:|---:|---:|---:|---:|---:|
+| A speech | 3 | 5 | .250 | 55.6% | 1.68 | 0 |
+| B speech + OCR | 10 | 17 | .700 | 70.8% | 4.21 | 0 |
+| C B + temporal | 14 | 21 | .700 | 75.0% | 4.22 | 0 |
+| D B + CLIP | 15 | 22 | .688 | 23.2% | 78.37 | 79 |
+| E D + temporal | 19 | 26 | .688 | 27.4% | 67.79 | 75 |
+
+For A/B/C/D/E respectively, speech was 3/3 throughout, OCR 0/5 then 5/5
+throughout, combined speech/OCR 0/3 then 2/3 throughout, temporal
+0/4, 0/4, 4/4, 0/4, 4/4, and appearance frames 0/5, 0/5, 0/5,
+5/5, 5/5. D and E return irrelevant frame candidates even for questions
+without any gold evidence. These are nearest neighbors. The experiment did
+not calibrate a similarity threshold, change the default or use visual matches
+as support for text answers.
+
+All 28 gold scene intervals had sampled frames and the normalized OCR outputs
+had zero character edits across 364 gold characters. The cut detector missed
+all 24 transitions among similar-background panels. There were zero detected
+noninitial cuts, so precision is undefined and recall is zero. Sampling still
+recovered the panels. No claims about handwriting, very small fonts or natural
+footage are supported.
+
+The fresh QA heuristic returned complete annotated evidence on 13/20 submitted
+tasks. It supplied both conflicting values in the mixing query but omitted
+evidence on two of three multimodal prompts. Only 1/4 unavailable answers
+explicitly abstained. Three offered loosely related text, including quotes
+about glycerol or sandpaper that cannot answer the supplier or brand question.
+Five appearance requests abstained without frames because their shape
+phrasing did not match the production visual routing heuristic. Frame retrieval
+in the ablation remained available as a separately selected modality.
+Answers use excerpts rather than synthesis. Incomplete and irrelevant
+quotations demonstrate why citation integrity cannot measure answer quality.
+Highlights reproduced 12/32 distinct authored text units. The short excerpts
+were in timestamp order with zero normalized duplicate text in highlights,
+but many details and qualifications were absent.
+
+The fresh run used about 26.8–38.8 s per clip with concurrent verification.
+The saved CLIP matrix added 14,464 bytes per video. Cumulative process RSS
+reached 418 MiB with loading, decoding, OCR and models combined. It is not a
+model-specific memory delta. The submitted regression rerun measured about
+10.46 s median processing and 15.01 ms median ranking on the final
+Pillow lock with concurrent test workload. Timings are descriptive.
+
+The repaired rerun preserved all five complete recovery, target recovery and
+MRR results. It also preserved 13/20 complete evidence responses and 1/4
+known-unanswerable abstentions. All 32 returned citations resolved, and
+20 matched distinct required targets. These unchanged totals support the
+bounded nature of the repair. Citation validity and task relevance were
+measured independently.
+
+The independently rerun 180.000 s stress file retained 30 frames and consumed
+1.39 MiB of scratch and artifact storage. Wall time was 147.82 s, including
+73.89 s frame work, 58.79 s OCR, and 15.13 s CLIP. The cumulative high-water
+RSS was 497 MiB. The exact prior 118.89 s and 505 MiB were not reproduced.
+The same process timed cold Whisper load at 3.90 s and per-clip warm recognition
+at 20.19–31.07 s with concurrent verification. The three ASR outputs
+reproduced the prior 3/13 word edits and early segment starts. This is
+a small, concurrently loaded benchmark and cannot establish stable
+throughput or isolated per-model memory.
+
+To run the challenge from a locked workspace with FFmpeg, Tesseract and
+DejaVu Sans, first set VIDEOIQ_CLIP_PATH to the pinned snapshot, then run:
+
+```bash
+uv sync --locked --extra visual
+uv run --locked --extra visual python -m evaluation.challenge_media
+uv run --locked --extra visual python -m evaluation.challenge_run /tmp/videoiq-challenge.json
+```

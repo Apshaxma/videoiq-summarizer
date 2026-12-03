@@ -16,3 +16,8 @@ Confirm that the acquisition command created all four snapshot files. If the
 Hub CLI skips a file, fetch it from the pinned model revision and compare its
 SHA-256 with the operations output. A missing configuration file can allow the
 model to load and then fail once decoding starts.
+
+Independent verification repeated real CLIP CPU inference from the pinned
+model. The CLIP score is a within-video ranking signal on these fixtures.
+No threshold was calibrated, and frame relevance does not verify a textual
+answer or establish that a question is answerable.

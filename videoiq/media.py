@@ -46,6 +46,21 @@ def signature(path: Path) -> str:
     raise ValueError("Unsupported or missing video file signature")
 
 
+def input_options(container: str) -> dict[str, str]:
+    options = {"protocol_whitelist": "file"}
+    if container == "mov":
+        options.update(enable_drefs="0", use_absolute_path="0")
+    return options
+
+
+def input_flags(container: str) -> list[str]:
+    return [word for name, value in input_options(container).items() for word in (f"-{name}", value)]
+
+
+def allowed_dimensions(width: int, height: int) -> bool:
+    return 0 < min(width, height) and max(width, height) <= 4096 and width * height <= MAX_PIXELS
+
+
 def probe(path: Path, mime: str = "application/octet-stream") -> Metadata:
     if not 0 < path.stat().st_size <= MAX_BYTES:
         raise ValueError("Video size is outside the upload limit")
@@ -62,8 +77,7 @@ def probe(path: Path, mime: str = "application/octet-stream") -> Metadata:
             "ffprobe",
             "-v",
             "error",
-            "-protocol_whitelist",
-            "file",
+            *input_flags(kind),
             "-f",
             kind,
             "-show_format",
@@ -108,9 +122,7 @@ def metadata(data: dict, kind: str) -> Metadata:
         or not 0 < duration <= MAX_DURATION
         or not math.isfinite(origin)
         or not 0 < fps <= 120
-        or min(width, height) < 1
-        or max(width, height) > 4096
-        or width * height > MAX_PIXELS
+        or not allowed_dimensions(width, height)
     ):
         raise ValueError("Codec, duration, resolution or frame rate is outside supported limits")
     return Metadata(
@@ -136,8 +148,7 @@ def extract_audio(path: Path, target: Path, meta: Metadata) -> None:
             "-v",
             "error",
             "-y",
-            "-protocol_whitelist",
-            "file",
+            *input_flags(meta.container),
             "-f",
             meta.container,
             "-copyts",

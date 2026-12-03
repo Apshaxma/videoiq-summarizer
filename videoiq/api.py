@@ -280,15 +280,27 @@ def answer(video_id: str, body: Question) -> Answer:
 
 @app.delete("/videos/{video_id}", status_code=204)
 def delete(video_id: str):
-    with database() as conn:
-        conn.execute("BEGIN IMMEDIATE")
-        row = conn.execute("SELECT status FROM videos WHERE id=?", (video_id,)).fetchone()
-        if row is None:
-            raise HTTPException(404, "Video not found")
-        if row["status"] in ACTIVE:
-            raise HTTPException(409, "Cancel processing before deleting")
-        shutil.rmtree(ROOT / video_id)
-        conn.execute("DELETE FROM answers WHERE video_id=?", (video_id,))
-        conn.execute("DELETE FROM videos WHERE id=?", (video_id,))
-        indexes.cache_clear()
+    folder = ROOT / video_id
+    pending = ROOT / f"trash-{video_id}"
+    staged = False
+    try:
+        with database() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT status FROM videos WHERE id=?", (video_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, "Video not found")
+            if row["status"] in ACTIVE:
+                raise HTTPException(409, "Cancel processing before deleting")
+            if folder.is_dir():
+                folder.rename(pending)
+                staged = True
+            conn.execute("DELETE FROM answers WHERE video_id=?", (video_id,))
+            conn.execute("DELETE FROM videos WHERE id=?", (video_id,))
+    except BaseException:
+        if staged and load_row(video_id) is not None:
+            pending.rename(folder)
+        raise
+    if staged:
+        shutil.rmtree(pending, ignore_errors=True)
+    indexes.cache_clear()
     return Response(status_code=204)

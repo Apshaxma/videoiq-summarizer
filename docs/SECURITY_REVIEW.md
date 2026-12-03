@@ -22,3 +22,19 @@ extras, reported 42 advisories against Pillow 12.3.0. The upgrade moved to the
 advisory-listed fixed version, 13.0.0. A second pip-audit advisory query reported
 no known vulnerabilities in the checked Python packages. The scan excluded
 system libraries, FFmpeg's native dependency tree, the browser and model files.
+
+The audited Docker run used UID 10001, disabled networking, dropped all
+capabilities and enabled no-new-privileges. It exercised controlled media,
+not untrusted-input containment. MOV external data references are now
+explicitly disabled and decoded frame dimensions are rechecked before RGB
+conversion. Native parsers still run before post-decode checks. There is no
+hard memory ceiling or hard per-job scratch quota imposed by the app itself.
+
+The Docker packages reported FFmpeg 5.1.9-0+deb12u1 and Tesseract 5.3.0.
+The PyAV 17.1.0 wheel reports separate libavcodec 62.28.101 and libavformat
+62.12.101. Debian marks open issues in its Bookworm packages. The Debian
+package status cannot certify the separate PyAV wheel binaries, nor does
+the successful Python advisory scan cover them. No crafted vulnerability
+inputs were used. A targeted historical credential-shape scan reported zero
+matches and did not print values. [Debian FFmpeg tracker](https://security-tracker.debian.org/tracker/source-package/ffmpeg).
+[Debian Tesseract tracker](https://security-tracker.debian.org/tracker/source-package/tesseract).

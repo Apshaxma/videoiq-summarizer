@@ -21,6 +21,21 @@ candidate budget can include both frames. The CLIP result combines rank fusion
 and temporal expansion, and visual appearance answers remain manual inspection
 tasks. See [evaluation methods and costs](docs/EVALUATION_REPORT.md).
 
+## Independent audit
+
+The submitted synthetic benchmark used seven held-out two-frame videos and
+imported subtitles. It combined CLIP with temporal expansion. The fresh
+24-question synthetic challenge separated those contributions. Complete
+evidence recovery was 3/20 with transcript, 10/20 with OCR added, 14/20
+with OCR and temporal expansion, 15/20 with OCR and CLIP, and 19/20 with
+all three. Production returns evidence excerpts and exploratory frames.
+Three of four unanswerable fresh prompts returned loosely related text.
+The original speech benchmark covered 13 reference words. Natural-media
+generalisation and hosted deployment remain unverified.
+
+See the [independent audit](docs/INDEPENDENT_AUDIT.md) and
+[five-way ablation](docs/EVALUATION_REPORT.md#independent-reproduction-and-fresh-challenge).
+
 ## Run the credential-free demo
 
 On Linux with Python 3.12, uv, FFmpeg, FFprobe, Tesseract English and DejaVu Sans Bold:

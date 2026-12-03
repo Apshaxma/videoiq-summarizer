@@ -100,3 +100,21 @@ def test_queued_cancellation_and_retry(client, sample, monkeypatch):
         time.sleep(0.05)
     assert state == "cancelled"
     assert client.delete("/videos/fake").status_code == 204
+
+
+def test_interrupted_delete_reconciles_files(tmp_path, monkeypatch):
+    from videoiq import store
+
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.initialize()
+    live_id = "a" * 64
+    deleted_id = "b" * 64
+    with store.database() as conn:
+        conn.execute("INSERT INTO videos (id, status) VALUES (?, 'ready')", (live_id,))
+    for video_id in (live_id, deleted_id):
+        staged = tmp_path / f"trash-{video_id}"
+        staged.mkdir()
+        (staged / "video").write_bytes(b"fixture")
+    store.initialize()
+    assert (tmp_path / live_id / "video").read_bytes() == b"fixture"
+    assert not (tmp_path / f"trash-{deleted_id}").exists()
