@@ -1,0 +1,397 @@
+{
+  "protocol": "Frozen synthetic fixture protocol, final videos only",
+  "manifest": {
+    "orbital": {
+      "sha256": "dafe41fc37e01fac6915949e2feb642529f8ee01d68e5a051734c3caf73d403b",
+      "duration_nominal": 12,
+      "size_bytes": 52127,
+      "split": "dev",
+      "speech": "Orbital stabilizers operate automatically.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "OXIDE RESERVE 42",
+        "NIGHT TRANSFER"
+      ],
+      "shot_boundary": 6,
+      "shape": "triangle",
+      "color": "Cyan"
+    },
+    "aquifer": {
+      "sha256": "ee95dd0200b371766403734c4cfb027e12f1002728e9fa0557bdb7256ec98fc7",
+      "duration_nominal": 12,
+      "size_bytes": 50232,
+      "split": "final",
+      "speech": "Aquifer filtration removes sediment.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "INTAKE LIMIT 17",
+        "FILTER CHECK"
+      ],
+      "shot_boundary": 6,
+      "shape": "circle",
+      "color": "Orange"
+    },
+    "kiln": {
+      "sha256": "90c2d1a4ef8c3ab63eb6f32db6860891452b5fc8bae56e0e42bc79365da7b1a1",
+      "duration_nominal": 12,
+      "size_bytes": 50598,
+      "split": "final",
+      "speech": "Ceramic annealing reduces thermal strain.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "FIRING PLAN 86",
+        "COOLING CYCLE"
+      ],
+      "shot_boundary": 6,
+      "shape": "square",
+      "color": "Limegreen"
+    },
+    "pollinator": {
+      "sha256": "289f5472e901569ed845aa30ab68867c488bb11fbd8075ff31e12b29524a4412",
+      "duration_nominal": 12,
+      "size_bytes": 59016,
+      "split": "final",
+      "speech": "Pollinator corridors shelter migrating insects.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "NECTAR ZONE 31",
+        "MIGRATION MAP"
+      ],
+      "shot_boundary": 6,
+      "shape": "triangle",
+      "color": "Violet"
+    },
+    "switchyard": {
+      "sha256": "e12f242a7a3b3fad8a0cb026019b22eb3bc96af0e5eb1a529b6666b099556630",
+      "duration_nominal": 12,
+      "size_bytes": 61140,
+      "split": "final",
+      "speech": "Transformer isolation protects maintenance crews.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "BREAKER LOCK 54",
+        "RELAY REVIEW"
+      ],
+      "shot_boundary": 6,
+      "shape": "circle",
+      "color": "Orangered"
+    },
+    "archive": {
+      "sha256": "5d3a5986f567a5aa0ecba153909c091e879d915a5f114bd482391d23b7ab3993",
+      "duration_nominal": 12,
+      "size_bytes": 60146,
+      "split": "final",
+      "speech": "Archival compression preserves redundant patterns.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "MICROFILM BAY 23",
+        "CATALOG TRANSFER"
+      ],
+      "shot_boundary": 6,
+      "shape": "square",
+      "color": "Gold"
+    },
+    "navigation": {
+      "sha256": "93c28c7f8abae3f31a8db67a21a5c0bc64b2cd2e42d99de63eafb8b582e64eab",
+      "duration_nominal": 12,
+      "size_bytes": 59539,
+      "split": "final",
+      "speech": "Dead reckoning estimates position from motion.",
+      "audio": "eSpeak NG en-us",
+      "ocr": [
+        "COMPASS OFFSET 12",
+        "HARBOR APPROACH"
+      ],
+      "shot_boundary": 6,
+      "shape": "triangle",
+      "color": "DeepSkyBlue"
+    },
+    "silent": {
+      "sha256": "02495a1e45ad2887557047ac16ea77bab0d29cd20617ae84cb0fc63d6e1d00c6",
+      "duration_nominal": 12,
+      "size_bytes": 23210,
+      "split": "final",
+      "speech": "",
+      "audio": "silent",
+      "ocr": [
+        "FROST SENSOR 63",
+        "OVERNIGHT MONITOR"
+      ],
+      "shot_boundary": 6,
+      "shape": "circle",
+      "color": "Magenta"
+    }
+  },
+  "questions": {
+    "speech": 6,
+    "multimodal": 6,
+    "ocr": 14,
+    "temporal": 7,
+    "visual": 7,
+    "unanswerable": 14
+  },
+  "retrieval": {
+    "A \u00b7 Transcript": {
+      "tasks": 40,
+      "full_recovery": 6,
+      "targets": 53,
+      "targets_recovered": 12,
+      "by_kind": {
+        "speech": {
+          "tasks": 6,
+          "full_recovery": 6,
+          "empty_results": 0
+        },
+        "multimodal": {
+          "tasks": 6,
+          "full_recovery": 0,
+          "empty_results": 0
+        },
+        "ocr": {
+          "tasks": 14,
+          "full_recovery": 0,
+          "empty_results": 14
+        },
+        "temporal": {
+          "tasks": 7,
+          "full_recovery": 0,
+          "empty_results": 7
+        },
+        "visual": {
+          "tasks": 7,
+          "full_recovery": 0,
+          "empty_results": 7
+        },
+        "unanswerable": {
+          "tasks": 14,
+          "full_recovery": 0,
+          "empty_results": 14
+        }
+      },
+      "mrr_at_5": 0.3
+    },
+    "B \u00b7 Transcript + OCR": {
+      "tasks": 40,
+      "full_recovery": 26,
+      "targets": 53,
+      "targets_recovered": 39,
+      "by_kind": {
+        "speech": {
+          "tasks": 6,
+          "full_recovery": 6,
+          "empty_results": 0
+        },
+        "multimodal": {
+          "tasks": 6,
+          "full_recovery": 6,
+          "empty_results": 0
+        },
+        "ocr": {
+          "tasks": 14,
+          "full_recovery": 14,
+          "empty_results": 0
+        },
+        "temporal": {
+          "tasks": 7,
+          "full_recovery": 0,
+          "empty_results": 0
+        },
+        "visual": {
+          "tasks": 7,
+          "full_recovery": 0,
+          "empty_results": 7
+        },
+        "unanswerable": {
+          "tasks": 14,
+          "full_recovery": 0,
+          "empty_results": 14
+        }
+      },
+      "mrr_at_5": 0.825
+    },
+    "C \u00b7 Transcript + OCR + CLIP": {
+      "tasks": 40,
+      "full_recovery": 40,
+      "targets": 53,
+      "targets_recovered": 53,
+      "by_kind": {
+        "speech": {
+          "tasks": 6,
+          "full_recovery": 6,
+          "empty_results": 0
+        },
+        "multimodal": {
+          "tasks": 6,
+          "full_recovery": 6,
+          "empty_results": 0
+        },
+        "ocr": {
+          "tasks": 14,
+          "full_recovery": 14,
+          "empty_results": 0
+        },
+        "temporal": {
+          "tasks": 7,
+          "full_recovery": 7,
+          "empty_results": 0
+        },
+        "visual": {
+          "tasks": 7,
+          "full_recovery": 7,
+          "empty_results": 0
+        },
+        "unanswerable": {
+          "tasks": 14,
+          "full_recovery": 0,
+          "empty_results": 0
+        }
+      },
+      "mrr_at_5": 0.7625
+    }
+  },
+  "ocr": {
+    "characters": 204,
+    "words": 35,
+    "cer_edits": 0,
+    "wer_edits": 0,
+    "cer": 0.0,
+    "wer": 0.0
+  },
+  "shots": {
+    "expected": 7,
+    "detected": 7,
+    "matched": 7,
+    "matched_mae_s": 0.0
+  },
+  "keyframes": {
+    "expected": 14,
+    "covered": 14,
+    "saved": 14,
+    "exact_duplicates": 0
+  },
+  "qa": {
+    "tasks": 40,
+    "complete_evidence": 33,
+    "abstention": 14,
+    "unanswerable": 14,
+    "unanswerable_abstained": 14,
+    "citations": 66,
+    "valid_citations": 66,
+    "required_matches": 53
+  },
+  "summary": {
+    "required": 20,
+    "recovered": 20,
+    "literal_verified": 20,
+    "excerpts": 20
+  },
+  "performance": [
+    {
+      "name": "aquifer",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 5.527410123002483,
+        "ocr": 6.016276938993542,
+        "speech": 0.028832215000875294,
+        "embeddings": 5.730190144000517,
+        "total": 17.303617074001522
+      },
+      "rss_bytes_process_cumulative": 361177088,
+      "files_bytes": 236754,
+      "report_bytes": 3801
+    },
+    {
+      "name": "kiln",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 5.389904853000189,
+        "ocr": 5.611536851996789,
+        "speech": 0.00031517699972027913,
+        "embeddings": 1.7725989150058012,
+        "total": 12.774520273000235
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 240131,
+      "report_bytes": 3782
+    },
+    {
+      "name": "pollinator",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 2.7731988150044344,
+        "ocr": 3.4406148809939623,
+        "speech": 0.0002700460026971996,
+        "embeddings": 1.0536076089993003,
+        "total": 7.268035852001049
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 280881,
+      "report_bytes": 3875
+    },
+    {
+      "name": "switchyard",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 1.8580057180006406,
+        "ocr": 2.58046545599791,
+        "speech": 0.00038102899998193607,
+        "embeddings": 1.2274803559994325,
+        "total": 5.666484348999802
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 291747,
+      "report_bytes": 3882
+    },
+    {
+      "name": "archive",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 1.78066294099699,
+        "ocr": 3.5649228649999714,
+        "speech": 0.0003149479962303303,
+        "embeddings": 1.598579810000956,
+        "total": 6.944733145995997
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 290676,
+      "report_bytes": 3871
+    },
+    {
+      "name": "navigation",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 2.3109142359971884,
+        "ocr": 4.445426220998343,
+        "speech": 0.00045453200436895713,
+        "embeddings": 1.2395445340007427,
+        "total": 7.996536539001681
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 270244,
+      "report_bytes": 3899
+    },
+    {
+      "name": "silent",
+      "duration": 12.0,
+      "seconds": {
+        "frames": 2.4366817959962646,
+        "ocr": 3.086493312002858,
+        "speech": 0.0002575780017650686,
+        "embeddings": 1.372392425997532,
+        "total": 6.89597270500235
+      },
+      "rss_bytes_process_cumulative": 416288768,
+      "files_bytes": 91643,
+      "report_bytes": 3243
+    }
+  ],
+  "query_median_ms": 12.040759502269793,
+  "index_median_ms": 25.81469800497871,
+  "system": {
+    "kernel": "7.0.0-44-generic",
+    "machine": "x86_64",
+    "logical_cpus": 4,
+    "processor": "Intel(R) Core(TM) i7-5600U CPU @ 2.60GHz",
+    "pillow_benchmark_version": "12.3.0"
+  }
+}

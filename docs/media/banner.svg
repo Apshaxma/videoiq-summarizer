@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-labelledby="title">
+<title id="title">VideoIQ. Multimodal video intelligence.</title>
+<defs><linearGradient id="a" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1024"/><stop offset="1" stop-color="#282047"/></linearGradient><linearGradient id="b" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7871ff"/><stop offset="1" stop-color="#bc70fb"/></linearGradient></defs>
+<rect width="1100" height="260" rx="26" fill="url(#a)"/><rect x="48" y="50" width="73" height="73" rx="19" fill="url(#b)"/><path d="M68 70h8l10 24 10-24h9L89 103h-8z" fill="#fff"/><circle cx="68" cy="100" r="3" fill="#eadbff"/>
+<text x="145" y="106" fill="#f4f1ff" font-family="sans-serif" font-weight="700" font-size="56">VideoIQ</text><text x="52" y="171" fill="#c7bfed" font-family="sans-serif" font-size="25">Multimodal video intelligence</text>
+<path d="M615 172h410M615 92h410" stroke="#514a77" stroke-width="3"/><path d="M615 135h60l12-17 15 35 17-58 15 70 16-30h58l20-27 18 45 17-18h162" fill="none" stroke="#a697ff" stroke-width="3"/><circle cx="719" cy="92" r="8" fill="#c599ff"/><circle cx="846" cy="172" r="8" fill="#c599ff"/><circle cx="982" cy="92" r="8" fill="#c599ff"/>
+</svg>

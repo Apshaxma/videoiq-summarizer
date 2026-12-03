@@ -1,0 +1,81 @@
+{
+  "asr": [
+    {
+      "name": "orbital",
+      "expected": "Orbital stabilizers operate automatically.",
+      "actual": "Orbital stabilizers operate automatically",
+      "word_edits": 0,
+      "words": 4,
+      "duration": 12.0,
+      "seconds": 7.508930370997405,
+      "extraction_s": 0.1841323599946918,
+      "intervals": [
+        [
+          0.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "name": "aquifer",
+      "expected": "Aquifer filtration removes sediment.",
+      "actual": "Acwiffer filtration removes add-in and",
+      "word_edits": 3,
+      "words": 4,
+      "duration": 12.0,
+      "seconds": 7.082778331001464,
+      "extraction_s": 0.28822468600264983,
+      "intervals": [
+        [
+          0.0,
+          3.84
+        ]
+      ]
+    },
+    {
+      "name": "kiln",
+      "expected": "Ceramic annealing reduces thermal strain.",
+      "actual": "ceramic annealing reduces thermal strain",
+      "word_edits": 0,
+      "words": 5,
+      "duration": 12.0,
+      "seconds": 8.671710693000932,
+      "extraction_s": 0.23550429700117093,
+      "intervals": [
+        [
+          0.0,
+          5.48
+        ]
+      ]
+    }
+  ],
+  "stress": {
+    "duration": 180.000015,
+    "width": 960,
+    "height": 540,
+    "seconds": 118.88827261800179,
+    "stages": {
+      "frames": 29.765738098001748,
+      "ocr": 71.27684939099709,
+      "speech": 8.977000106824562e-05,
+      "embeddings": 17.842901901000005,
+      "total": 118.8872107490024
+    },
+    "peak_rss_bytes_including_other_stages": 529911808,
+    "files_bytes": 1461659,
+    "report_bytes": 41839,
+    "frames": 30
+  },
+  "whisper_files_sha256": {
+    "model.bin": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+    "tokenizer.json": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+    "config.json": "f3bc3821e9fc76a27bae538e11ae5b677dcdd352b4600429ce7951d398569aeb",
+    "vocabulary.txt": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+  },
+  "whisper_load_s": 1.3649732240010053,
+  "clip_files_sha256": {
+    "tokenizer.json": "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd",
+    "onnx/text_model_quantized.onnx": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
+    "onnx/vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+  }
+}
