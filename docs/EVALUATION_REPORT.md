@@ -197,3 +197,15 @@ uv sync --locked --extra visual
 uv run --locked --extra visual python -m evaluation.challenge_media
 uv run --locked --extra visual python -m evaluation.challenge_run /tmp/videoiq-challenge.json
 ```
+
+## Release preparation
+
+The scientific results and 68/100 submitted and 75/100 repaired assessments
+remain unchanged. The same AI-assisted workflow implemented and separately audited
+the candidate, with no independent human adjudication. All corpora were synthetic,
+and the credential-free example used imported subtitles. Natural-media
+generalisation, appearance-answer correctness, and public production security
+remain unverified. Whisper segment starts were early on the 13-word synthesized
+speech check. Timelines preserve observed PCM onset without a constant offset
+adjustment. Native media parser exposure and aggregate resource containment remain
+release limitations. No model or benchmark tuning was performed in release prep.

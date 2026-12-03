@@ -20,3 +20,12 @@ The independent challenge exposed missed low-change scene cuts, lexical false
 positives for unanswerable prompts, narrow visual query routing and weak
 coverage of mixed-modality questions. The five-way ablation is synthetic and
 does not validate natural video, semantic visual understanding or answer accuracy.
+
+## Release boundary
+
+All evaluated corpora were synthetic and natural-media generalisation remains
+unverified. CLIP offers exploratory candidate frames. Appearance-answer
+correctness, production authentication, and internet-facing operation are
+unverified. FFmpeg, Tesseract and bundled native libraries retain residual
+parser exposure, including validation-time parsing. Host/container resource
+controls are necessary to bound system-wide memory or disk use.

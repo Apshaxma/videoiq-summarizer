@@ -1,27 +1,29 @@
-# Draft PR — Independent evaluation and bounded reliability fixes
+# Draft PR — Prepare VideoIQ for a source-only portfolio release
 
-Base commit `175704fde1b2913cb62a2656e250c4cc8089ee4e`. Head branch
-`codex/independent-audit`. This draft is local.
+Base `c3f26a1da091b591f90c6ac2e5bf2a44a77f48b5`. Head branch
+`codex/release-preparation`. This draft is local.
 
 ## Summary
 
-- Preserve and reproduce the original benchmark. Add a frozen four-video
-  synthetic challenge and separate OCR, CLIP and temporal expansion.
-- Recover interrupted media deletion using SQLite state. Restrict MOV
-  references, recheck decoded frame dimensions and keep temporal results in
-  the requested modality. Label exploratory visual frames explicitly.
-- Clarify evidence retrieval, extractive answer, alignment and release limits.
+- Refresh compatible Bookworm packages and cap individual FFmpeg/FFprobe
+  allocations at 256 MiB.
+- Document loopback binding, constrained container execution, separate native
+  and Python advisory checks, and outstanding deployment limitations.
+- Inventory publication rights and accessible deployment settings.
+- Preserve the 68/100 and 75/100 audit scores, frozen scientific results,
+  transcript plus OCR default, and exploratory CLIP.
 
-## Validation
+## Verification
 
-- Locked Python 3.12 installation, Ruff, Mypy and 27 tests with actual CLIP.
-- Independent original benchmark reproduction and submitted/repaired
-  challenge reruns.
-- Non-root offline Docker smoke checks for OCR and HTTP 206.
-- Chromium upload, speech/OCR citations, seek and mobile workstation checks.
+- Frozen Python 3.12 installation and 27 automated tests with real CLIP smoke
+  inference, plus coverage, Ruff and Mypy.
+- Docker package inventory and non-root, network-disabled OCR/range smoke test.
+- Chromium desktop and mobile upload, evidence, seek and playback checks.
+- Redacted Git-history secret scan and advisory review.
 
-## Review
+## Merge and publication boundary
 
-Inspect native parser advisories, persistence changes and challenge labels.
-Keep public distribution pending owner rights review, parser containment,
-authentication and stronger evidence of performance outside synthetic fixtures.
+Hold until the owner confirms rights, verifies inaccessible external app
+integrations, and explicitly approves the push. This is a source-only review.
+Public media processing and distribution of prebuilt images, generated media
+and model binaries remain outside this release.

@@ -38,3 +38,19 @@ the successful Python advisory scan cover them. No crafted vulnerability
 inputs were used. A targeted historical credential-shape scan reported zero
 matches and did not print values. [Debian FFmpeg tracker](https://security-tracker.debian.org/tracker/source-package/ffmpeg).
 [Debian Tesseract tracker](https://security-tracker.debian.org/tracker/source-package/tesseract).
+
+## Release scope and resource controls
+
+| Control | Enforcement and residual risk |
+|---|---|
+| Upload and metadata | The upload path counts streamed bytes with a 256 MiB default and has a 120 s receive deadline. FFprobe verifies duration up to 1,800 s, stream count, permitted codecs, declared frame rate up to 120 fps, and dimensions. FFprobe parsing precedes full validation. |
+| Frames and audio | Decoded frames are checked again before RGB conversion, with a default pixel budget of 3,840 × 2,160 and an edge limit of 4,096. The 96-frame cap limits saved evidence, while decoding can continue to read later shots. Audio extraction caps emitted duration at 1,800 s and is time-limited. |
+| Time, memory and CPU | The single worker supervises jobs with a 900 s default deadline and terminates process groups. The CLI allocation guard limits one allocation to 256 MiB. It is not aggregate RSS enforcement. The documented Docker command applies container-wide memory, swap, CPU and PID limits. |
+| Disk and lifecycle | Admission checks estimate artifact reservations against a 2 GiB application budget and available disk. This is not a filesystem quota. The writable data volume has no hard quota by default. Worker cleanup and restart/deletion reconciliation are tested. |
+| Protocol and network | The application passes only the file protocol to its media tools and explicitly disables MOV external references. The normal loopback Docker setup does not block container egress. The offline smoke container has networking disabled, with its own loopback inside the namespace. |
+| Range serving and scope | Reports, indexes and frame/media lookup are scoped by video ID and tested across selection changes. Media serving uses Starlette's range handling and rejects unknown asset identifiers. IDs and host/origin checks are not authentication. |
+| Process identity and bind | UID 10001 runs in the container. Local host launch binds to 127.0.0.1, and Docker forwards only a host loopback port in the documented run. The image's internal listener enables that forwarding. |
+
+The patched Debian packages and unresolved native advisories are recorded in
+[NATIVE_DEPENDENCY_SECURITY.md](NATIVE_DEPENDENCY_SECURITY.md). The Python-package
+audit cannot clear native library advisories or replace an OS threat review.

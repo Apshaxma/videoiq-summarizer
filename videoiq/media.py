@@ -15,6 +15,7 @@ MAX_FRAMES = int(os.getenv("VIDEOIQ_MAX_FRAMES", "96"))
 MAX_AUDIO = float(os.getenv("VIDEOIQ_MAX_AUDIO", "1800"))
 JOB_SECONDS = int(os.getenv("VIDEOIQ_JOB_SECONDS", "900"))
 MAX_DISK = int(os.getenv("VIDEOIQ_MAX_DISK", str(2 * 1024**3)))
+FFMPEG_MAX_ALLOCATION = str(256 * 1024**2)
 LANGUAGE = re.compile(r"^[a-z]{2,3}$")
 VIDEO_CODECS = {"h264", "hevc", "mpeg4", "vp8", "vp9", "av1", "mjpeg"}
 AUDIO_CODECS = {"aac", "opus", "vorbis", "mp3", "pcm_s16le", "flac", "ac3"}
@@ -75,6 +76,8 @@ def probe(path: Path, mime: str = "application/octet-stream") -> Metadata:
     raw = run(
         [
             "ffprobe",
+            "-max_alloc",
+            FFMPEG_MAX_ALLOCATION,
             "-v",
             "error",
             *input_flags(kind),
@@ -144,6 +147,8 @@ def extract_audio(path: Path, target: Path, meta: Metadata) -> None:
     run(
         [
             "ffmpeg",
+            "-max_alloc",
+            FFMPEG_MAX_ALLOCATION,
             "-nostdin",
             "-v",
             "error",
