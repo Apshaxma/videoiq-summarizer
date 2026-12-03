@@ -1,0 +1,17 @@
+# Known limitations
+
+- Model-free language output is extractive. It returns excerpts and ranked
+  candidates with deterministic citations. Factual completeness depends on
+  sampled evidence and lexical recall.
+- RGB histogram cuts favor abrupt appearance changes. Cuts during similar scenes,
+  gradual transitions and brief events between samples can escape detection.
+- OCR is English and sparse. Keyframe budgets can leave later portions unsampled.
+- Chapter segmentation uses positional and lexical heuristics. The current short
+  corpus does not validate semantic topic boundaries.
+- Source playback depends on browser codec support. Seeking correctness beyond the
+  verified Chromium and MP4 path needs additional evidence.
+- Non-English speech, natural speech accuracy, speaker identity, complex layouts,
+  true visual reasoning, live deployment and multi-user operation are unverified.
+- Jobs have lifecycle states and a deadline. Progress is status-level rather than
+  frame- or model-percent completion. A crash can leave durable scratch data until
+  retry or cleanup. Parent termination via SIGKILL is outside cooperative shutdown.

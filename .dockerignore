@@ -1,0 +1,7 @@
+.git
+.venv
+.videoiq
+**/__pycache__
+**/generated
+.pytest_cache
+.coverage

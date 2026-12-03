@@ -1,4 +1,5 @@
 """Ground truth and scoring choices derived from authored media, independent of pipeline output."""
+
 from dataclasses import dataclass
 
 from .fixtures import CASES
@@ -21,8 +22,12 @@ def tasks():
         if speech:
             anchor = speech.split()[0].lower()
             yield Task(video, "speech", f"What did the speaker say about {anchor}?", spoken)
-            yield Task(video, "multimodal", f"What appeared about {first} while discussing {anchor}?",
-                       spoken + first_ocr)
+            yield Task(
+                video,
+                "multimodal",
+                f"What appeared about {first} while discussing {anchor}?",
+                spoken + first_ocr,
+            )
         yield Task(video, "ocr", f"What was the {first} value on screen?", first_ocr)
         yield Task(video, "ocr", f"What {second} text was written?", second_ocr)
         yield Task(video, "temporal", f"What was visible after {first}?", first_ocr + second_ocr)
@@ -37,7 +42,5 @@ def match(item, target):
         return False
     if mode == "speech":
         common = max(0, min(item.end, end) - max(item.start, start))
-        return common / (
-            max(item.end, end) - min(item.start, start)
-        ) >= 0.5
+        return common / (max(item.end, end) - min(item.start, start)) >= 0.5
     return start <= item.start <= end

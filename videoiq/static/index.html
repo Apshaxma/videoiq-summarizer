@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoIQ Workspace</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/workspace.js"></script>
+</head>
+<body>
+<header class="top"><img src="/assets/logo.svg" alt="" width="34" height="34"><strong>VideoIQ</strong><span>Local workspace</span></header>
+<div class="shell">
+<aside>
+<h2>Video library</h2>
+<div id="library"></div>
+<form id="upload">
+<h3>Add a video</h3>
+<label>Video file<input id="upload-video" type="file" accept="video/*,.mkv,.avi" required></label>
+<label>Transcript <small>optional</small><input id="upload-transcript" type="file" accept=".srt,.vtt"></label>
+<label>Speech language <small>optional ISO code</small><input id="upload-language" maxlength="3" placeholder="en" pattern="[a-z]{2,3}"></label>
+<button class="primary">Upload and analyze</button>
+<p id="upload-status" role="status"></p>
+</form>
+</aside>
+<main>
+<section id="welcome"><h1>Video intelligence</h1><p>Upload a video to inspect sampled frames, visible text, and timestamped speech.</p></section>
+<section id="workspace" hidden>
+<div class="title"><div><p class="eyebrow" id="metadata"></p><h1 id="video-name"></h1><p role="status" id="job-status"></p></div>
+<div><button type="button" id="cancel" hidden>Cancel job</button><button type="button" id="retry" hidden>Retry</button><button type="button" id="delete" hidden>Delete</button></div></div>
+<video controls playsinline preload="metadata" id="player"></video>
+<p role="status" id="playback-error"></p>
+<div id="analysis" hidden>
+<nav aria-label="Video analysis">
+<button type="button" data-panel="overview" aria-pressed="true">Overview</button>
+<button type="button" data-panel="timeline" aria-pressed="false">Timeline</button>
+<button type="button" data-panel="qa" aria-pressed="false">Ask video</button>
+<button type="button" data-panel="metrics" aria-pressed="false">Evaluation</button>
+</nav>
+<div id="overview" class="panel"><h2>Evidence summary</h2><div id="summary"></div><h3>Timestamped highlights</h3><div id="highlights"></div><p id="limitations"></p></div>
+<div id="timeline" class="panel" hidden><h2>Timeline</h2><div id="chapters"></div><h3>Shots</h3><div id="shots"></div><h3>Keyframes</h3><div id="frames" class="frames"></div><h3>Speech and visible text</h3><div id="evidence"></div></div>
+<div id="qa" class="panel" hidden><h2>Ask about this video</h2><form id="ask"><label for="question">Question</label><div class="row"><input id="question" required minlength="2" maxlength="500"><button class="primary">Find evidence</button></div></form><p id="answer-message" role="status"></p><div id="answer"></div></div>
+<div id="metrics" class="panel" hidden><h2>Processing metrics</h2><div id="measurements"></div><h3>Controlled retrieval benchmark</h3><div id="benchmark"></div><p><a id="export" download>Export evidence report</a></p></div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
